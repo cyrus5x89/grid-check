@@ -1,0 +1,20 @@
+{
+  "name": "grid-check",
+  "interface": {
+    "displayName": "Grid Check"
+  },
+  "plugins": [
+    {
+      "name": "grid-check",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

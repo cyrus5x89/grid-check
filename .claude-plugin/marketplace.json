@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "grid-check",
+  "description": "UI alignment and grid QA skills for coding agents (grid-check, grid-website, grid-app).",
+  "owner": {
+    "name": "Cyrus",
+    "url": "https://github.com/cyrus5x89"
+  },
+  "plugins": [
+    {
+      "name": "grid-check",
+      "description": "UI alignment and grid QA for coding agents: 8px/4px grid, icon=line-height, 12/4-col layout, and 8x8 coarse-to-fine / Set-of-Mark visual checks (branches: grid-website, grid-app).",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "grid-check",
+  "version": "1.0.0",
+  "description": "UI alignment and grid QA for coding agents: 8px/4px grid, icon=line-height, 12/4-col layout, and 8x8 coarse-to-fine / Set-of-Mark visual checks (branches: grid-website, grid-app).",
+  "author": {
+    "name": "Cyrus",
+    "url": "https://github.com/cyrus5x89"
+  },
+  "homepage": "https://github.com/cyrus5x89/grid-check",
+  "repository": "https://github.com/cyrus5x89/grid-check",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "qa",
+    "grid",
+    "alignment",
+    "design-system",
+    "tailwind",
+    "computer-use"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Grid Check",
+    "shortDescription": "UI grid & icon-text alignment QA for coding agents",
+    "longDescription": "Prevents UI misalignment via 8px/4px grid linting, icon=line-height parity, 12/4-column layout checks, DOM audits, and 8x8 coarse-to-fine / Set-of-Mark screenshot verification.",
+    "developerName": "Cyrus",
+    "category": "Development",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/cyrus5x89/grid-check",
+    "defaultPrompt": [
+      "Run grid-check QA on this UI before finishing.",
+      "Audit this web UI with grid-website for 8px/4px grid and icon-text alignment.",
+      "Audit this native/cross-platform app UI with grid-app."
+    ],
+    "brandColor": "#0F172A",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}
