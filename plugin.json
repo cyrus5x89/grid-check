@@ -1,6 +1,6 @@
 {
   "name": "grid-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UI alignment and grid QA for coding agents: 8px/4px grid, icon=line-height, 12/4-col layout, and 8x8 coarse-to-fine / Set-of-Mark visual checks (branches: grid-website, grid-app).",
   "author": {
     "name": "Cyrus",

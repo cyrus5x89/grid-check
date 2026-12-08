@@ -29,6 +29,7 @@ Full research rationale & lookup tables: [theory.md](../../references/theory.md)
 2. **Icon Bounding Box = Text `line-height`**: Match icon `w × h` to text `line-height` (`12/16 -> 16`, `14/20 -> 20`, `16/24 -> 24`, `20/28 -> 28`, `24/32 -> 32`), never `font-size`. Prevent icon squishing (`shrink-0` / fixed frame).
 3. **Flex/Row Centering Only**: Every icon + text cluster uses `inline-flex items-center` (or native centered row). Never use `position: absolute`, `.offset()`, or `±1px` hacks to nudge icons/text.
 4. **Layout Grid**: 12 cols + `24` gutter on desktop; 4 cols + `16` gutter on mobile; `>= 16–24` safe-zone on posters/SVGs.
+5. **Basic Technical Palette (No AI-Slop Colors)**: Ban default purple-to-blue gradients, bright glowing cyan/teal on dark backgrounds, candy 3D pastels, and glossy plastic/neon radial glows (see [rules/AGENTS.md](../../rules/AGENTS.md)). Use flat matte neutrals (`#FAFAFA`/`#FFFFFF`/`#111111`/`#18181B`) + muted functional accents.
 
 ## 3. Executable QA Workflow
 

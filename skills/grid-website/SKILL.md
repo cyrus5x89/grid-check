@@ -17,6 +17,7 @@ Branch of [grid-check](../grid-check/SKILL.md) specialized for Web UI (`HTML/CSS
 - **Base Grid (`8px`)**: Page/section padding, card padding, margins, major gaps → `8, 16, 24, 32, 48, 64px` (`p-2, p-4, p-6, p-8, p-12, p-16`).
 - **Sub-grid (`4px`)**: Icon-to-text gap, compact chip/button padding → `4, 8, 12px` (`gap-1, gap-2, gap-3`).
 - **Banned**: Arbitrary non-4px spacing (`p-[13px]`, `gap-[5px]`, `p-[2px]`) and half-step utilities (`gap-0.5`, `gap-1.5`, `p-2.5`, `p-3.5`); `1px`/`2px` are allowed only for borders/rings/dividers.
+- **Color Discipline (Anti-AI-Slop)**: Use basic technical neutrals (`#FAFAFA`/`#FFFFFF`/`#111111`/`#18181B`, `#E4E4E7` borders). Ban default purple/indigo gradients, neon cyan/teal on dark surfaces, candy 3D pastels, and glossy plastic/radial glow blobs unless explicitly required by a brand spec.
 - **Layout Grid**:
   - Desktop (`>= 1024px`): `grid grid-cols-12 gap-6` (`24px` gutter), container padding `>= 24px` (`px-6`).
   - Mobile (`< 768px`): `grid grid-cols-4 gap-4` (`16px` gutter), container padding `>= 16px` (`px-4`).

@@ -17,6 +17,7 @@ Branch of [grid-check](../grid-check/SKILL.md) specialized for native & cross-pl
 - **Base Grid (`8pt/8dp`)**: Screen margins, card padding, section vertical rhythm → `8, 16, 24, 32, 48`.
 - **Sub-grid (`4pt/4dp`)**: Icon-to-label gap, compact chip/tag spacing → `4, 8, 12`.
 - **Banned**: Arbitrary non-4pt/dp spacing (`1, 2, 3, 5, 6, 7, 13, 15...`; `0` exempted; `1–2pt` dividers only) and manual coordinate nudging (`.offset(y: 1)`, `.offset(y = 1.dp)`, `Positioned(top: 1)`, `position: 'absolute'` for icon-label alignment).
+- **Color Discipline (Anti-AI-Slop)**: Use system/matte basic technical neutrals (`label`/`systemBackground` or flat zinc/graphite). Ban default purple-blue gradients, glowing cyan/teal on dark backgrounds, candy 3D pastels, and glossy plastic glows.
 - **Responsive Columns**:
   - Phone (`< 600pt/dp`): **4 columns**, gutter `16`, outer safe-area margin `>= 16`.
   - Tablet (`600–1023pt/dp`): **8 columns**, gutter `16–24`, outer margin `>= 24`.

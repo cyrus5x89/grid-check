@@ -733,7 +733,7 @@ def run_overlay(args: argparse.Namespace) -> int:
         draw = ImageDraw.Draw(layer)
         font = ImageFont.load_default()
         alpha = int(round(opacity * 255))
-        color = (56, 189, 248, alpha)
+        color = (29, 78, 216, alpha)
         for x in range(step, nw, step):
             draw.line([(x, 0), (x, nh)], fill=color, width=1)
             draw.rectangle([x + 2, 2, x + 28, 14], fill=(15, 23, 42, 165))
@@ -779,12 +779,12 @@ def run_overlay(args: argparse.Namespace) -> int:
             print("Error: boxes JSON must be a list of {id, x, y, w, h} objects (or dom_audit output).", file=sys.stderr)
             return 2
         palette = [
-            (239, 68, 68),
-            (59, 130, 246),
-            (16, 185, 129),
-            (245, 158, 11),
-            (168, 85, 247),
-            (236, 72, 153),
+            (185, 28, 28),
+            (29, 78, 216),
+            (21, 128, 61),
+            (180, 83, 9),
+            (63, 63, 70),
+            (15, 118, 110),
         ]
         base = img.convert("RGBA")
         layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))

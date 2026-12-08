@@ -54,6 +54,16 @@ When LLMs generate HTML/CSS/Tailwind, native layouts, or SVG/Canvas markup, icon
 
 ---
 
+6. **Anti-AI-Slop Color Discipline**
+   - Avoid the four signature AI-generated UI clichés unless an explicit brand system requires them:
+     1. Default purple-to-blue / violet gradients on landing pages and buttons.
+     2. Bright glowing cyan/teal accents on dark navy/slate backgrounds ("futuristic AI" look).
+     3. Candy-sweet 3D pastel hero/icon palettes.
+     4. Glossy plastic shading, harsh specular glare, and ambient radial glow blobs.
+   - Default to matte, high-contrast basic technical tones (`#FAFAFA`/`#FFFFFF` or `#111111`/`#18181B`, neutral hairline borders `#E4E4E7`/`#27272A`, restrained functional crimson/forest-green/blueprint-blue signals).
+
+---
+
 ## 2. Visual QA & Computer-Use / GUI Screenshot Grounding
 
 When overlaying visual scaffolds on screenshots so a VLM/agent can inspect alignment or click controls accurately:

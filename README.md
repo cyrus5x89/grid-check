@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Antigravity-agy%20plugin-0EA5E9?style=flat-square" alt="Antigravity Plugin">
-  <img src="https://img.shields.io/badge/Claude%20Code-marketplace-F59E0B?style=flat-square" alt="Claude Code Plugin">
-  <img src="https://img.shields.io/badge/Codex-marketplace-10B981?style=flat-square" alt="Codex Plugin">
-  <img src="https://img.shields.io/badge/Python-3.9%2B%20stdlib-334155?style=flat-square" alt="Python stdlib">
-  <img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="MIT License">
+  <img src="https://img.shields.io/badge/Antigravity-agy%20plugin-18181B?style=flat-square" alt="Antigravity Plugin">
+  <img src="https://img.shields.io/badge/Claude%20Code-marketplace-18181B?style=flat-square" alt="Claude Code Plugin">
+  <img src="https://img.shields.io/badge/Codex-marketplace-18181B?style=flat-square" alt="Codex Plugin">
+  <img src="https://img.shields.io/badge/Python-3.9%2B%20stdlib-27272A?style=flat-square" alt="Python stdlib">
+  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT License">
 </p>
 
 <p align="center">
@@ -28,6 +28,7 @@
 When AI coding agents generate frontend/app layouts or inspect screenshots to click controls, drift happens for two predictable reasons:
 1. **In UI code**: LLMs pick arbitrary odd pixels (`5px`, `13px`, `15px`), size icons to `font-size` instead of `line-height`, or patch vertical drift with `position: absolute; top: 1px` / `.offset(y: 1)`.
 2. **In GUI / Visual QA**: Dense `10–20px` static grids on Full HD screenshots occlude text and cause VLMs to miss click coordinates.
+3. **In Visual Taste**: Default AI code leans on purple-blue gradients, bright glowing cyan on dark backgrounds, candy 3D pastels, and plastic glows — [`rules/AGENTS.md`](rules/AGENTS.md) bans all four in favor of clean, basic technical palettes.
 
 **Grid Check** packages three focused agent skills (`grid-check`, `grid-website`, `grid-app`), a zero-dependency static code linter (`G01`–`G08`), a live browser DOM audit script, and 2-step `8×8` / Set-of-Mark screenshot tools into one cross-platform plugin.
 
