@@ -33,7 +33,7 @@ Full research rationale & lookup tables: [theory.md](../../references/theory.md)
 
 ## 3. Executable QA Workflow
 
-Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md` (or `${CLAUDE_PLUGIN_ROOT}` in Claude Code). Bundled tools: [grid_check.py](../../scripts/grid_check.py) (Python 3.9+ stdlib for `lint`/`resolve`, Pillow for `overlay`) and [dom_audit.js](../../scripts/dom_audit.js).
+Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`. Bundled tools: [grid_check.py](../../scripts/grid_check.py) (Python 3.9+ stdlib for `lint`/`resolve`, Pillow for `overlay`) and [dom_audit.js](../../scripts/dom_audit.js).
 
 ### A. Static Code Gate (Always run after UI edits)
 ```bash

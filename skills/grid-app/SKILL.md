@@ -77,7 +77,7 @@ Row(
 
 ## 3. QA Gate Commands
 
-Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md` (or `${CLAUDE_PLUGIN_ROOT}` in Claude Code).
+Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`.
 
 ### Step 1: Static Code Lint
 ```bash

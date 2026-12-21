@@ -61,19 +61,22 @@ Standard Tailwind pairing table:
 
 ## 4. QA Gate Commands
 
-Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md` (or `${CLAUDE_PLUGIN_ROOT}` in Claude Code).
+Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`.
 
 ### Step 1: Static Code Lint
 ```bash
 python3 "$PLUGIN_ROOT/scripts/grid_check.py" lint <src_or_file> --mode website
 ```
 
-### Step 2: Live Browser DOM Audit (Playwright / Chrome DevTools)
-Run [dom_audit.js](../../scripts/dom_audit.js) (`"$PLUGIN_ROOT/scripts/dom_audit.js"`) in the page context (`page.evaluate(...)` or DevTools console):
-- Checks actual rendered `|iconCenterY - textCenterY| <= 1.5px`.
-- Checks `|iconHeight - computedLineHeight| <= 2px`.
-- Checks computed `padding`/`margin`/`gap` against the `4px` sub-grid and desktop/mobile grid gutters.
-- Exports `viewport` (including `devicePixelRatio`) + `somBoxes` JSON ready for `grid_check.py overlay --mode som --boxes boxes.json` (auto-scales for Retina/HiDPI screenshots).
+### Step 2: Live Browser DOM Audit (Chrome DevTools MCP / Playwright)
+When Chrome DevTools MCP is available (e.g. `chrome-devtools` / `devtools_cdt`, attached to `chrome-agents` at `http://127.0.0.1:9333` for Shopify / WordPress / web workspaces):
+1. Call `list_pages` (or `new_page` / `navigate_page`) to target the live or preview URL (reuses logged-in Shopify Admin / WP Admin sessions without stealing focus).
+2. Run [dom_audit.js](../../scripts/dom_audit.js) (`"$PLUGIN_ROOT/scripts/dom_audit.js"`) inside `evaluate_script` (or `page.evaluate(...)` in Playwright):
+   - Checks actual rendered `|iconCenterY - textCenterY| <= 1.5px`.
+   - Checks `|iconHeight - computedLineHeight| <= 2px`.
+   - Checks computed `padding`/`margin`/`gap` against the `4px` sub-grid and desktop/mobile grid gutters.
+   - Exports `viewport` (including `devicePixelRatio`) + `somBoxes` JSON ready for `grid_check.py overlay --mode som --boxes boxes.json` (auto-scales for Retina/HiDPI screenshots).
+3. Use `get_css_styles` to inspect exact cascade/computed spacing on failing elements, and `list_console_messages` / `list_network_requests` to catch broken fonts, SVGs, or asset 404s.
 
 ### Step 3: Visual Screenshot Check (If Visual Regression Matters)
-Capture Desktop (`1280×800`) and Mobile (`390×844` or `375×812`) screenshots, then run `grid_check.py overlay --mode som` (with `dom_audit.js` boxes) or `--mode coarse` / `--mode fine` to inspect alignment anomalies.
+Use `resize_page` + `take_screenshot` to capture Desktop (`1280×800`) and Mobile (`390×844` or `375×812`) screenshots (keeping `devicePixelRatio` from `dom_audit.js`), then run `grid_check.py overlay --mode som` (with `dom_audit.js` boxes) or `--mode coarse` / `--mode fine` to inspect alignment anomalies.

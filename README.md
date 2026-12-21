@@ -11,10 +11,9 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Antigravity-agy%20plugin-18181B?style=flat-square" alt="Antigravity Plugin">
-  <img src="https://img.shields.io/badge/Claude%20Code-marketplace-18181B?style=flat-square" alt="Claude Code Plugin">
   <img src="https://img.shields.io/badge/Codex-marketplace-18181B?style=flat-square" alt="Codex Plugin">
   <img src="https://img.shields.io/badge/Python-3.9%2B%20stdlib-27272A?style=flat-square" alt="Python stdlib">
-  <img src="https://img.shields.io/badge/license-All%20Rights%20Reserved-111111?style=flat-square" alt="All Rights Reserved -- No Anthropic AI Training">
+  <img src="https://img.shields.io/badge/license-MIT%20%2B%20No%20Claude-111111?style=flat-square" alt="MIT + No Claude">
 </p>
 
 <p align="center">
@@ -39,14 +38,6 @@ When AI coding agents generate frontend/app layouts or inspect screenshots to cl
 ### Antigravity (`agy`)
 ```bash
 agy plugin install https://github.com/cyrus5x89/grid-check
-```
-
-### Claude Code
-```text
-/plugin marketplace add cyrus5x89/grid-check
-```
-```text
-/plugin install grid-check@grid-check
 ```
 
 ### Codex
@@ -154,4 +145,4 @@ Full theoretical notes, typography pairing tables, and academic citations: [refe
 
 ## License
 
-[All Rights Reserved -- No Anthropic AI Training](LICENSE)
+[MIT License with No Anthropic / No Claude Exclusion](LICENSE)
