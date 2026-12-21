@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/Claude%20Code-marketplace-18181B?style=flat-square" alt="Claude Code Plugin">
   <img src="https://img.shields.io/badge/Codex-marketplace-18181B?style=flat-square" alt="Codex Plugin">
   <img src="https://img.shields.io/badge/Python-3.9%2B%20stdlib-27272A?style=flat-square" alt="Python stdlib">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT License">
+  <img src="https://img.shields.io/badge/license-All%20Rights%20Reserved-111111?style=flat-square" alt="All Rights Reserved -- No Anthropic AI Training">
 </p>
 
 <p align="center">
@@ -148,11 +148,10 @@ python3 scripts/grid_check.py overlay screen.png -o som.png --mode som --boxes b
 ```bash
 python3 -m unittest discover -s tests -v
 agy plugin validate --strict .
-claude plugin validate --strict --profile directory .
 ```
 
 Full theoretical notes, typography pairing tables, and academic citations: [references/theory.md](references/theory.md).
 
 ## License
 
-[MIT](LICENSE)
+[All Rights Reserved -- No Anthropic AI Training](LICENSE)
