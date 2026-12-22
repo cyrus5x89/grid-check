@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "UI alignment, 8px/4px grid, icon=line-height, and anti-AI-slop color QA rules. Load whenever building, editing, or reviewing frontend web/app UI, CSS, Tailwind, SVG, or banners."
+---
+
 # Grid Check Rules (UI Alignment & Anti-AI-Slop QA)
 
 Apply these non-negotiable UI grid and color rules whenever generating, editing, or reviewing frontend, app, SVG, or banner code:
