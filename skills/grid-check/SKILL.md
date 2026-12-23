@@ -33,11 +33,11 @@ Full research rationale & lookup tables: [theory.md](../../references/theory.md)
 
 ## 3. Executable QA Workflow
 
-Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`. Bundled tools: [grid_check.py](../../scripts/grid_check.py) (Python 3.9+ stdlib for `lint`/`resolve`, Pillow for `overlay`) and [dom_audit.js](../../scripts/dom_audit.js).
+Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`. Bundled tools: [scripts/grid-check](../../scripts/grid-check) (Go zero-dep binary for `lint`, `overlay`, `resolve` — no Pillow/Python needed) and [dom_audit.js](../../scripts/dom_audit.js).
 
 ### A. Static Code Gate (Always run after UI edits)
 ```bash
-python3 "$PLUGIN_ROOT/scripts/grid_check.py" lint <path_or_dir> --mode auto
+"$PLUGIN_ROOT/scripts/grid-check" lint <path_or_dir> --mode auto
 # Use --strict to fail on WARN findings too; --json for machine output
 ```
 Fix every `FAIL` (`G01`–`G08`) before returning the change.
@@ -47,28 +47,28 @@ Never overlay a dense `10–20px` full-screen grid on Full HD screenshots. Pick 
 
 1. **Set-of-Mark (`SoM`) — Best when DOM / Accessibility boxes exist**:
    ```bash
-   python3 "$PLUGIN_ROOT/scripts/grid_check.py" overlay screen.png -o som.png --mode som --boxes boxes.json
+   "$PLUGIN_ROOT/scripts/grid-check" overlay screen.png -o som.png --mode som --boxes boxes.json
    ```
    Pick element IDs `[1]`, `[2]` directly instead of estimating pixels.
 
 2. **2-Step Coarse-to-Fine `8×8` Grid (Mark-Grid Scaffold) — Best for raw screenshots**:
    ```bash
    # Step 1: 8x8 coarse grid (A1..H8)
-   python3 "$PLUGIN_ROOT/scripts/grid_check.py" overlay screen.png -o step1.png --mode coarse
+   "$PLUGIN_ROOT/scripts/grid-check" overlay screen.png -o step1.png --mode coarse
    # Step 2: Inspect step1.png, pick cell or span (e.g. C4 or C4:D5), crop & scale short edge to 512px
-   python3 "$PLUGIN_ROOT/scripts/grid_check.py" overlay screen.png -o step2.png --mode fine --cell C4:D5
+   "$PLUGIN_ROOT/scripts/grid-check" overlay screen.png -o step2.png --mode fine --cell C4:D5
    # Resolve Step 2 sub-cell (e.g. E3) back to exact original screen (x, y)
-   python3 "$PLUGIN_ROOT/scripts/grid_check.py" resolve --width 1920 --height 1080 --coarse C4:D5 --fine E3
+   "$PLUGIN_ROOT/scripts/grid-check" resolve --width 1920 --height 1080 --coarse C4:D5 --fine E3
    ```
 
 3. **Single-Pass Grid — Fallback only**:
    ```bash
-   python3 "$PLUGIN_ROOT/scripts/grid_check.py" overlay screen.png -o grid.png --mode single --size 1280x800 --step 80 --opacity 0.30
+   "$PLUGIN_ROOT/scripts/grid-check" overlay screen.png -o grid.png --mode single --size 1280x800 --step 80 --opacity 0.30
    ```
 
 ## 4. Verification Checklist Before Finishing
 
-- [ ] `grid_check.py lint` exits `0` with zero `FAIL`s on touched UI files.
+- [ ] `scripts/grid-check lint` exits `0` with zero `FAIL`s on touched UI files.
 - [ ] Every icon + text pair uses centered flex/row and `icon_size == text_line_height`.
 - [ ] For rendered web pages, `$PLUGIN_ROOT/scripts/dom_audit.js` confirms `|iconCenterY - textCenterY| <= 1.5px`.
 - [ ] For screenshot/GUI QA, coordinates come from `SoM` or 2-step `8×8` `resolve`, never raw pixel guessing.

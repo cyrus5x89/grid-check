@@ -65,7 +65,7 @@ Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`.
 
 ### Step 1: Static Code Lint
 ```bash
-python3 "$PLUGIN_ROOT/scripts/grid_check.py" lint <src_or_file> --mode website
+"$PLUGIN_ROOT/scripts/grid-check" lint <src_or_file> --mode website
 ```
 
 ### Step 2: Live Browser DOM Audit (Chrome DevTools MCP / Playwright)
@@ -75,8 +75,8 @@ When Chrome DevTools MCP is available (e.g. `chrome-devtools` / `devtools_cdt`, 
    - Checks actual rendered `|iconCenterY - textCenterY| <= 1.5px`.
    - Checks `|iconHeight - computedLineHeight| <= 2px`.
    - Checks computed `padding`/`margin`/`gap` against the `4px` sub-grid and desktop/mobile grid gutters.
-   - Exports `viewport` (including `devicePixelRatio`) + `somBoxes` JSON ready for `grid_check.py overlay --mode som --boxes boxes.json` (auto-scales for Retina/HiDPI screenshots).
+   - Exports `viewport` (including `devicePixelRatio`) + `somBoxes` JSON ready for `scripts/grid-check overlay --mode som --boxes boxes.json` (auto-scales for Retina/HiDPI screenshots).
 3. Use `get_css_styles` to inspect exact cascade/computed spacing on failing elements, and `list_console_messages` / `list_network_requests` to catch broken fonts, SVGs, or asset 404s.
 
 ### Step 3: Visual Screenshot Check (If Visual Regression Matters)
-Use `resize_page` + `take_screenshot` to capture Desktop (`1280×800`) and Mobile (`390×844` or `375×812`) screenshots (keeping `devicePixelRatio` from `dom_audit.js`), then run `grid_check.py overlay --mode som` (with `dom_audit.js` boxes) or `--mode coarse` / `--mode fine` to inspect alignment anomalies.
+Use `resize_page` + `take_screenshot` to capture Desktop (`1280×800`) and Mobile (`390×844` or `375×812`) screenshots (keeping `devicePixelRatio` from `dom_audit.js`), then run `scripts/grid-check overlay --mode som` (with `dom_audit.js` boxes) or `--mode coarse` / `--mode fine` to inspect alignment anomalies.

@@ -81,11 +81,11 @@ Resolve `PLUGIN_ROOT` to the directory two levels above this `SKILL.md`.
 
 ### Step 1: Static Code Lint
 ```bash
-python3 "$PLUGIN_ROOT/scripts/grid_check.py" lint <app_src_or_file> --mode app
+"$PLUGIN_ROOT/scripts/grid-check" lint <app_src_or_file> --mode app
 ```
 Auto-detects `.swift`, `.dart`, `.kt`, `.xml` (`xmlns:android`), and React Native `.tsx/.jsx` (files importing `react-native`/`expo`). Use `--mode auto` for hybrid Electron/Tauri repos.
 
 ### Step 2: Simulator / Device Screenshot QA
 When visually inspecting Simulator, Emulator, or macOS app captures (or driving GUI automation):
-1. Prefer **Set-of-Mark (`SoM`)** from Accessibility Tree boxes (`python3 "$PLUGIN_ROOT/scripts/grid_check.py" overlay screen.png -o som.png --mode som --boxes ax_boxes.json`).
+1. Prefer **Set-of-Mark (`SoM`)** from Accessibility Tree boxes (`"$PLUGIN_ROOT/scripts/grid-check" overlay screen.png -o som.png --mode som --boxes ax_boxes.json`).
 2. Otherwise use **2-Step Coarse-to-Fine `8×8` Grid** (`overlay --mode coarse`, then `overlay --mode fine --cell <C4>` cropping to `512px` short side, then `resolve` for exact tap coordinates).

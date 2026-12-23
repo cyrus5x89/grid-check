@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Antigravity-agy%20plugin-18181B?style=flat-square" alt="Antigravity Plugin">
   <img src="https://img.shields.io/badge/Codex-marketplace-18181B?style=flat-square" alt="Codex Plugin">
-  <img src="https://img.shields.io/badge/Python-3.9%2B%20stdlib-27272A?style=flat-square" alt="Python stdlib">
+  <img src="https://img.shields.io/badge/Go-zero--dep%20binary-27272A?style=flat-square" alt="Go zero-dep binary">
   <img src="https://img.shields.io/badge/license-MIT%20%2B%20No%20Claude-111111?style=flat-square" alt="MIT + No Claude">
 </p>
 
@@ -115,21 +115,24 @@ Use inline `grid-check-ignore` on a line for intentional one-off exceptions.
 ## CLI Quick Reference
 
 ```bash
-# Static code lint (Python 3.9+, zero third-party deps)
-python3 scripts/grid_check.py lint ./src --mode auto
-python3 scripts/grid_check.py lint ./src --mode website --strict
-python3 scripts/grid_check.py lint ./ios --mode app --json
+# Build native Go binary once (or let scripts/grid-check auto-build on first run)
+go build -o bin/grid-check ./cmd/grid-check
 
-# 2-Step Coarse-to-Fine 8x8 Grid (Pillow)
-python3 scripts/grid_check.py overlay screen.png -o step1.png --mode coarse
-python3 scripts/grid_check.py overlay screen.png -o step2.png --mode fine --cell C3:E4
-python3 scripts/grid_check.py resolve --width 1920 --height 1080 --coarse C3:E4 --fine D7
+# Static code lint (Go zero-dep binary)
+scripts/grid-check lint ./src --mode auto
+scripts/grid-check lint ./src --mode website --strict
+scripts/grid-check lint ./ios --mode app --json
+
+# 2-Step Coarse-to-Fine 8x8 Grid (zero third-party image deps in Go!)
+scripts/grid-check overlay screen.png -o step1.png --mode coarse
+scripts/grid-check overlay screen.png -o step2.png --mode fine --cell C3:E4
+scripts/grid-check resolve --width 1920 --height 1080 --coarse C3:E4 --fine D7
 
 # Single-pass grid (1024x768 or 1280x800, 50-100px, 25-35% opacity)
-python3 scripts/grid_check.py overlay screen.png -o grid.png --mode single --size 1280x800 --step 80 --opacity 0.30
+scripts/grid-check overlay screen.png -o grid.png --mode single --size 1280x800 --step 80 --opacity 0.30
 
 # Set-of-Mark numbered bounding boxes (accepts dom_audit.js JSON directly)
-python3 scripts/grid_check.py overlay screen.png -o som.png --mode som --boxes boxes.json
+scripts/grid-check overlay screen.png -o som.png --mode som --boxes boxes.json
 ```
 
 ---
@@ -137,7 +140,8 @@ python3 scripts/grid_check.py overlay screen.png -o som.png --mode som --boxes b
 ## Validation &amp; Theory
 
 ```bash
-python3 -m unittest discover -s tests -v
+go test -v ./...
+bun test tests/dom_audit.test.mjs
 agy plugin validate --strict .
 ```
 

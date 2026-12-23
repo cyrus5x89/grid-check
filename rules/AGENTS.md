@@ -17,4 +17,4 @@ Apply these non-negotiable UI grid and color rules whenever generating, editing,
    - **Candy 3D pastel palettes** (cotton-candy pink/mint/lavender/peach 3D illustration or hero clichés).
    - **Glossy plastic sheen or harsh artificial glow** (fake ambient radial glow blobs, over-saturated specular highlights, muddy neon glassmorphism).
    - **Default instead**: Use restrained, basic technical neutrals — crisp light (`#FAFAFA`/`#FFFFFF` canvas, `#111111`/`#18181B` ink, `#E4E4E7` borders) or matte dark (`#111111`/`#18181B` canvas, `#F4F4F5` ink, `#27272A` borders) with functional muted accents only (crimson for errors, forest green for pass, classic blueprint blue/ochre sparingly).
-6. **Verify Before Done**: Run `grid_check.py lint` on changed UI files (and `dom_audit.js` or `grid_check.py overlay` for visual screenshot QA).
+6. **Verify Before Done**: Run `grid-check lint` (or `scripts/grid-check lint`) on changed UI files (and `dom_audit.js` or `grid-check overlay` for visual screenshot QA).

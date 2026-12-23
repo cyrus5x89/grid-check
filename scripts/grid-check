@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+SELF="$0"
+while [ -L "$SELF" ]; do
+  LINK="$(readlink "$SELF")"
+  case "$LINK" in /*) SELF="$LINK" ;; *) SELF="$(dirname "$SELF")/$LINK" ;; esac
+done
+SELF_DIR="$(CDPATH= cd -- "$(dirname "$SELF")" && pwd)"
+SELF_REAL="$SELF_DIR/$(basename "$SELF")"
+ROOT="$(CDPATH= cd -- "$SELF_DIR/.." && pwd)"
+BIN="$ROOT/bin/grid-check"
+
+needs_build=0
+if [ ! -x "$BIN" ]; then
+  needs_build=1
+elif [ -d "$ROOT/cmd/grid-check" ]; then
+  for src in "$ROOT"/cmd/grid-check/*.go; do
+    if [ -f "$src" ] && [ "$src" -nt "$BIN" ]; then
+      needs_build=1
+      break
+    fi
+  done
+fi
+
+if [ "$needs_build" = "1" ] && command -v go >/dev/null 2>&1 && [ -f "$ROOT/go.mod" ]; then
+  mkdir -p "$ROOT/bin"
+  TMP_BIN="$ROOT/bin/.grid-check.$$.tmp"
+  if (cd "$ROOT" && go build -o "$TMP_BIN" ./cmd/grid-check) >/dev/null 2>&1; then
+    mv -f "$TMP_BIN" "$BIN"
+  else
+    rm -f "$TMP_BIN"
+  fi
+fi
+
+if [ -x "$BIN" ]; then
+  exec "$BIN" "$@"
+fi
+if PATH_BIN="$(command -v grid-check 2>/dev/null || true)" && [ -n "$PATH_BIN" ]; then
+  PATH_REAL="$PATH_BIN"
+  while [ -L "$PATH_REAL" ]; do
+    LINK="$(readlink "$PATH_REAL")"
+    case "$LINK" in /*) PATH_REAL="$LINK" ;; *) PATH_REAL="$(dirname "$PATH_REAL")/$LINK" ;; esac
+  done
+  PATH_REAL="$(CDPATH= cd -- "$(dirname "$PATH_REAL")" && pwd)/$(basename "$PATH_REAL")"
+  if [ "$PATH_REAL" != "$SELF_REAL" ]; then
+    exec "$PATH_BIN" "$@"
+  fi
+fi
+echo "grid-check: Go binary not found and 'go' is unavailable to build $ROOT/cmd/grid-check." >&2
+exit 127
